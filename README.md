@@ -3,6 +3,13 @@
 Standalone filesystem-watcher enforcement daemon.  
 **IDE-agnostic. VCS-agnostic. CLI-agnostic.**
 
+[![Tests](https://github.com/Brimstow/gateINITIATIVE/actions/workflows/test.yml/badge.svg)](https://github.com/Brimstow/gateINITIATIVE/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Runtime](https://img.shields.io/badge/runtime-Bun%20%C2%B7%20Node%2022%2B-brightgreen)](package.json)
+[![Platforms](https://img.shields.io/badge/platforms-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-blueviolet)](package.json)
+
+[Dogfooding Case Study](https://davisk.dev/case-studies/gateinitiative-dogfooding) · [Onboarding Guide](docs/ONBOARDING.md) · [Changelog](CHANGELOG.md)
+
 ## What It Does
 
 Watches your project files for changes and evaluates them against rules ("gates") defined in your existing markdown documentation or a `.gates.yml` file. When a violation is detected, it alerts, logs, or reverts. It also detects which documentation is relevant to the file you're editing and can push a lean, focus-specific rules file to your IDE (Zed, Cursor, Void).
@@ -277,3 +284,15 @@ To survive reboots, run `gateinit start --register`. It prints platform-specific
 
 - **Bun** >= 1.3.5 (recommended) — used as the package manager and test runner
 - **Node.js** >= 22.0.0 (compatible alternative — the codebase runs under either runtime)
+
+## Testing
+
+```bash
+bun test src/
+```
+
+`250` passing tests across `22` files covering rule parsing, glob/regex evaluation, worker-thread ReDoS sandboxing, HMAC-signed playbook state, SHA-256 gate trust, and daemon lifecycle.
+
+## License
+
+[MIT](LICENSE)
